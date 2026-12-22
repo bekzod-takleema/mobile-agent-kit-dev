@@ -1,6 +1,6 @@
 ---
 name: bug-fix
-description: Fix a bug in the iOS or Android app the disciplined way - reproduce it, reduce it to minimal steps, check whether it is a regression (git log, blame, bisect), find the root cause with measurements, check the other platform and the same pattern elsewhere, write a failing test, fix, then the qa agent verifies the fix, rerun the same steps, and hand QA a verify-ready note. Use for any bug ticket ("fix bug APP-149"), crash, wrong behaviour or "it does not work".
+description: Fix a bug in the iOS or Android app the disciplined way - reproduce it, reduce it to minimal steps, check whether it is a regression (git log, blame, bisect), find the root cause with measurements, check the other platform and the same pattern elsewhere, write a failing test, fix, then the qa agent verifies the fix, rerun the same steps, and hand QA a verify-ready note. Use for any bug ticket ("fix bug <ticket>"), crash, wrong behaviour or "it does not work".
 argument-hint: "<bug ticket key, bug report or crash log>"
 ---
 

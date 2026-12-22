@@ -42,7 +42,7 @@ same mistake   ──▶ the line gets sharper (×2); at ×3 it proposes a test 
 Lessons are personal: each person teaches their own agent, per project (`.agent/LESSONS.md`) or everywhere (`~/.claude/LESSONS.md`). The more you correct and explain, the fewer mistakes it makes.
 
 ## Skills are loaded on demand
-Each skill is a folder with a `SKILL.md`. Only its `name` and `description` sit in the context all the time. When your request matches a description ("start APP-123" matches `feature`), the model loads the full file and follows it. That is why there are no commands to learn. So:
+Each skill is a folder with a `SKILL.md`. Only its `name` and `description` sit in the context all the time. When your request matches a description ("start <ticket>" matches `feature`), the model loads the full file and follows it. That is why there are no commands to learn. So:
 - the **description** decides *when* a skill is used; write it as "Use when ...";
 - the **body** decides *how*; it costs context only while it is in use.
 
@@ -51,7 +51,7 @@ An agent (subagent) is a second model session with its own instructions (`~/.cla
 
 ```
 main session ──brief──▶ qa agent (fresh context, cannot edit code)
-             ◀─report── "FAIL: S-06 on Android, screenshots in .agent/qa/APP-142/"
+             ◀─report── "FAIL: S-06 on Android, screenshots in .agent/qa/<ticket>/"
 ```
 
 The kit has one agent, `qa` (`agents/qa.md`), for **independence**: it did not write the code, so it does not assume it works. The `feature` and `bug-fix` skills launch it before anything is called done; it builds your branch, runs every spec row on a simulator and an emulator, and looks at a screenshot of each one.

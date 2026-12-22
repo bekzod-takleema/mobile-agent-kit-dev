@@ -1,6 +1,6 @@
 ---
 name: spec
-description: Turn a tracker ticket into .agent/specs/<TICKET>.md, the one file developers and QA both work from - acceptance criteria, a scenario matrix (roles, data states, offline, lifecycle, deep links), screen states, variants (iOS and Android, minimum OS, small screen, largest text, dark mode, RTL), strings, design gaps, data compatibility, regression scope, test mapping, out of scope, and open questions with the default chosen. Use when someone starts a ticket, says "write the spec for APP-123", "what exactly are we building", or when QA wants to agree on what will be tested.
+description: Turn a tracker ticket into .agent/specs/<TICKET>.md, the one file developers and QA both work from - acceptance criteria, a scenario matrix (roles, data states, offline, lifecycle, deep links), screen states, variants (iOS and Android, minimum OS, small screen, largest text, dark mode, RTL), strings, design gaps, data compatibility, regression scope, test mapping, out of scope, and open questions with the default chosen. Use when someone starts a ticket, says "write the spec for <ticket>", "what exactly are we building", or when QA wants to agree on what will be tested.
 argument-hint: "<ticket key, ticket text or link>"
 ---
 
@@ -11,7 +11,7 @@ The spec is *what must work*: acceptance criteria, states, variants and regressi
 ## 1. Get the ticket
 - Tracker connector available (Linear, Jira): read the ticket with comments and attachments. Read only; never change the ticket.
 - Otherwise ask the person to paste it. Keep the ticket text in the conversation; the spec references it, does not copy it.
-- Key: the ticket key (`APP-123`). For work without a ticket: `LOCAL-<yyyymmdd>-<slug>`.
+- Key: the ticket key as the tracker writes it. For work without a ticket: `LOCAL-<yyyymmdd>-<slug>`.
 - If `.agent/specs/<TICKET>.md` already exists, update it: keep row IDs stable, add changes to "Changes after agreement".
 
 ## 2. Read what already exists

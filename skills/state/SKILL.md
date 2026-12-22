@@ -1,6 +1,6 @@
 ---
 name: state
-description: Save, resume or switch work state per ticket - .agent/state/<TICKET>.md says exactly where one ticket stopped (branch, commit, done vs not verified, open questions, next step), .agent/STATE.md indexes all work in progress, decisions go to the spec or DECISIONS.md. Checks every line against git, the PR and CI before writing. Use at the end of every work block, when the save-state hook asks, when switching tickets, and when someone asks "save state", "where did I stop?", "what was I doing on APP-142?", "switch to APP-149".
+description: Save, resume or switch work state per ticket - .agent/state/<TICKET>.md says exactly where one ticket stopped (branch, commit, done vs not verified, open questions, next step), .agent/STATE.md indexes all work in progress, decisions go to the spec or DECISIONS.md. Checks every line against git, the PR and CI before writing. Use at the end of every work block, when the save-state hook asks, when switching tickets, and when someone asks "save state", "where did I stop?", "what was I doing on <ticket>?", "switch to <ticket>".
 argument-hint: "[save | resume | switch <TICKET>]"
 ---
 
@@ -57,7 +57,7 @@ Start from `~/.claude/templates/state-ticket.md` the first time (the project's `
 - Decisions that outlive the ticket (an approach for the whole app, a library, a convention) go into `.agent/DECISIONS.md`, one line at the top: `- YYYY-MM-DD: <decision> because <reason>. (<who decided>)`. Never rewrite old lines; a reversal is a new line.
 
 ### 6. Confirm
-One line per ticket: "Saved APP-142: stopped at <…>, next <…>." Plus index rows added or removed and decisions logged.
+One line per ticket: "Saved <ticket>: stopped at <…>, next <…>." Plus index rows added or removed and decisions logged.
 
 ## Mode: resume ("where did I stop?")
 1. Read the ticket file for the current branch (or the one named) and the index.

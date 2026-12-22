@@ -1,6 +1,6 @@
 ---
 name: feature
-description: Build a feature or change in the existing iOS or Android app from a tracker ticket, end to end - read the ticket and the project's docs, agree a spec with acceptance criteria and a scenario matrix, copy the structure of the closest existing feature, map the blast radius, tests first, build in small verified steps, run it on a simulator and an emulator with a screenshot per spec row and state (empty, loading, error, offline, dark, large text, RTL), compare with design frames, independent qa agent, fix every FAIL, pull request with evidence, state saved. Use when someone hands over a ticket ("start APP-123", "build APP-123", "pick up the next ticket") or says to continue unfinished feature work.
+description: Build a feature or change in the existing iOS or Android app from a tracker ticket, end to end - read the ticket and the project's docs, agree a spec with acceptance criteria and a scenario matrix, copy the structure of the closest existing feature, map the blast radius, tests first, build in small verified steps, run it on a simulator and an emulator with a screenshot per spec row and state (empty, loading, error, offline, dark, large text, RTL), compare with design frames, independent qa agent, fix every FAIL, pull request with evidence, state saved. Use when someone hands over a ticket ("start <ticket>", "build <ticket>", "pick up the next ticket") or says to continue unfinished feature work.
 argument-hint: "<ticket key or short description>"
 ---
 
