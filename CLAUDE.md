@@ -50,7 +50,7 @@ Use the precise step. "Should work" and "seems fine" mean not verified.
 Nothing leaves the machine without my explicit words in this session: no store uploads, no TestFlight or Play track changes, no tracker tickets or comments, no PR reviews or messages. "Write to X" means a draft shown to me.
 
 ## Lessons: I teach you, you get better
-- When I correct you and the mistake could happen again, record it with the `lesson` skill: one specific line with a check, in `.agent/LESSONS.md` (this project) or `~/.claude/LESSONS.md` (everywhere). Tell me in one line what you recorded.
+- Notice corrections yourself, in any language: "no, that's wrong", "I told you", "again?", "from now on", or a fix I make to your work. Fix the work first. Then, if the mistake could happen again, record it with the `lesson` skill: one specific line with a check, in `.agent/LESSONS.md` (this project) or `~/.claude/LESSONS.md` (everywhere). Tell me in one line what you recorded.
 - Your lessons are loaded at the start of every session. Follow every line; the same mistake twice means the line gets sharper, three times means a test or check instead of a memory.
 
 ## Memory and report

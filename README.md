@@ -35,7 +35,6 @@ A **skill** is a checklist the agent follows when your request matches it. An **
 | `qa` (agent) | independent tester: builds your branch, runs every spec row on iOS and Android, screenshots as evidence; cannot change code |
 | `load-state-on-start.sh` (hook) | at session start: where this branch's ticket stopped, checked against git |
 | `load-lessons.sh` (hook) | at session start: your lessons |
-| `catch-corrections.sh` (hook) | your message looks like a correction: reminds the agent to record a lesson |
 | `block-secrets-and-wipes.sh` (hook) | stops secret files and values in commits and pushes, and `rm -rf ~` |
 | `save-state-before-finish.sh` (hook) | code changed but the state did not: asks the agent to save it before finishing |
 | `qa-read-only.sh` (hook) | keeps the `qa` agent from editing code, git or GitHub |

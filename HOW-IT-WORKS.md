@@ -33,7 +33,7 @@ That is all the model "remembers". If a lesson is not in one of these files, the
 
 ## Lessons: how the agent gets better
 ```
-you correct it ──▶ catch-corrections.sh notices ("no", "I told you", in English, Russian or Arabic)
+you correct it ──▶ the agent notices it (rule in CLAUDE.md, the lesson skill)
                    └─▶ the model fixes the work, then the `lesson` skill writes one line:
                        "- Every list screen gets an empty state. Check: 0 items shows the placeholder. — blank list, 2026-12-22"
 next session   ──▶ load-lessons.sh puts every line in front of the model before your first message
@@ -62,7 +62,6 @@ A hook is a command Claude Code runs when an event happens. The events this kit 
 | Event | When | This kit |
 |---|---|---|
 | `SessionStart` | a session starts, resumes, or is cleared/compacted | `load-state-on-start.sh`: show the state for this branch, checked against git · `load-lessons.sh`: show your lessons |
-| `UserPromptSubmit` | you send a message | `catch-corrections.sh`: your message looks like a correction, so remind the model to record a lesson |
 | `PreToolUse` | before a tool runs (matcher picks the tool, e.g. `Bash`) | `block-secrets-and-wipes.sh`: stop `git add` / `git commit -a` of secret files, secret values in a commit or push (with gitleaks), and `rm -rf` of the home folder or disk |
 | `Stop` | the model answered without a tool call, so the turn would end | `save-state-before-finish.sh`: code changed but the state file did not, so send Claude back once to update it |
 
@@ -74,7 +73,6 @@ An agent file can carry its own `hooks:` in the frontmatter; they run only while
 ### What a hook receives
 JSON on stdin. Common fields: `session_id`, `cwd`, `hook_event_name`, `transcript_path`. Plus per event:
 - `PreToolUse`: `tool_name`, `tool_input` (for Bash: `tool_input.command`)
-- `UserPromptSubmit`: `prompt`
 - `Stop`: `stop_hook_active` (true when Claude is already continuing because a Stop hook blocked earlier)
 - `SessionStart`: `source` (`startup`, `resume`, `clear`, `compact`)
 
