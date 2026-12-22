@@ -11,9 +11,6 @@ row TOOL STATUS DETAIL
 
 have jq && row jq ok "$(jq --version)" || row jq missing "required by the kit hooks"
 have git && row git ok "$(git --version | awk '{print $3}')" || row git missing ""
-if have gh; then
-  if gh auth status >/dev/null 2>&1; then row gh ok "logged in as $(gh api user -q .login 2>/dev/null)"; else row gh not-auth "run: gh auth login"; fi
-else row gh missing ""; fi
 
 if have node; then
   v="$(node -v | tr -d v)"; maj="${v%%.*}"; min="$(echo "$v" | cut -d. -f2)"

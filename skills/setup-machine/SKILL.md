@@ -1,6 +1,6 @@
 ---
 name: setup-machine
-description: Prepare a developer's Mac for the qa agent - check and install what is missing (Node 22.12+, the agent-device driver, an iOS simulator, an Android emulator, jq, gh), then prove it works with a headless smoke check and print a status table. Assumes Xcode and Android Studio are already installed. Safe to run again; skips what is already there. Use when someone says "prepare my machine", "install the tools", or when the qa agent reports a tool missing.
+description: Prepare a developer's Mac for the qa agent - check and install what is missing (Node 22.12+, the agent-device driver, an iOS simulator, an Android emulator, jq), then prove it works with a headless smoke check and print a status table. Assumes Xcode and Android Studio are already installed. Safe to run again; skips what is already there. Use when someone says "prepare my machine", "install the tools", or when the qa agent reports a tool missing.
 ---
 
 # Set up the machine
@@ -11,15 +11,14 @@ Goal: the `qa` agent can boot an iOS simulator and an Android emulator headless,
 - **Check first, install only what is missing.** Start and end with `bash ~/.claude/skills/setup-machine/scripts/check.sh`. It only reads.
 - **Headless.** Never `open`, never `open -a Simulator`, never an emulator without `-no-window`.
 - **Ask once** before the first install: list what will be installed. Then run everything without more questions.
-- Commands that need a password (`sudo`, `gh auth login`) are interactive: ask the person to run them in this session with `! <command>`, then continue.
+- Commands that need a password (`sudo`) are interactive: ask the person to run them in this session with `! <command>`, then continue.
 - Do not uninstall, upgrade or reconfigure tools that already work. Do not touch the person's own simulators or AVDs.
 
 ## 1. Install what is missing
 
 | Tool | Check | Install |
 |---|---|---|
-| jq, gh | `jq --version`, `gh --version` | `brew install jq gh` |
-| gh login | `gh auth status` | ask the person: `! gh auth login` (GitHub.com, HTTPS, browser) |
+| jq | `jq --version` | `brew install jq` (macOS 15 and later already have it) |
 | Xcode command line | `xcode-select -p` shows `Xcode.app` | `! sudo xcode-select -s /Applications/Xcode.app`, then `xcodebuild -runFirstLaunch` |
 | iOS runtime | `xcrun simctl list runtimes` has an iOS line | `xcodebuild -downloadPlatform iOS` |
 | iOS simulator | `xcrun simctl list devices available \| grep iPhone` | `xcrun simctl create qa-iphone "<newest iPhone in simctl list devicetypes>" <runtime id>` |
@@ -59,7 +58,6 @@ Run `check.sh` again and show a short table:
 | iOS simulator | ready: qa-iphone (iPhone 17 Pro, iOS 27.0) |
 | Android emulator | ready: Pixel_9_API_36 |
 | Driver | agent-device 0.22.x, smoke check passed on iOS and Android |
-| GitHub | logged in as <login> |
 | Not done | <what and why> |
 
 Then one line: "Restart Claude Code if PATH changed, then say 'start <ticket>'."
