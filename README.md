@@ -38,10 +38,22 @@ A **skill** is a checklist the agent follows when your request matches it. An **
 | `save-state-before-finish.sh` (hook) | code changed but the state did not: asks the agent to save it before finishing |
 | `qa-read-only.sh` (hook) | keeps the `qa` agent from editing code, git or GitHub |
 
-## Where files appear in your app repo
+## Where files live
+Installed once, for every project on this computer (global):
+```
+~/.claude/
+├── CLAUDE.md              how the agent works with you
+├── LESSONS.md             your lessons for every project (appears with the first one)
+├── settings.json          the hooks are switched on here
+├── skills/                feature, bug-fix, spec, state, lesson, setup-machine
+├── agents/qa.md           the independent tester
+├── hooks/                 load lessons and state, block secrets, keep the tester read-only, save state
+└── templates/             spec, state, lessons, QA report
+```
+Made while you work, inside each app repo (local, never in git or a PR):
 ```
 your-app/
-└── .agent/                 personal working notes, never in git or a PR
+└── .agent/
     ├── LESSONS.md          your lessons for this project
     ├── STATE.md            tickets in progress: where each stopped, next step
     ├── DECISIONS.md        project-wide decisions, one line each
