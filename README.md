@@ -7,11 +7,10 @@ Plain words, no commands.
 
 | You say | What happens |
 |---|---|
-| "Start IOS-480." | `feature`: spec → copy the closest existing feature → tests first → build step by step → run on both platforms (states, dark mode, largest text, RTL) → `qa` agent → PR |
-| "Write the spec for IOS-480." | `spec` only, to agree with QA before code |
-| "Fix bug IOS-512." | `bug-fix`: reproduce → is it a regression (git log, blame, bisect) → cause with evidence → failing test → fix → `qa` agent verifies on the old and new build |
-| "Run QA on IOS-480." / "Verify fix IOS-512." | the `qa` agent on its own: PASS/FAIL with screenshots |
-| "Where did I stop?" / "Save state." | `state`: picks the ticket up where it stopped, checked against git |
+| "Start APP-123." (or paste the ticket) | `feature`: writes the spec itself (what must work) → copies the closest existing feature → tests first → builds step by step → runs it on both platforms (states, dark mode, largest text, RTL) → `qa` agent → PR |
+| "Fix APP-150." | `bug-fix`: reproduce → is it a regression (git log, blame, bisect) → cause with evidence → failing test → fix → `qa` agent verifies on the old and new build |
+| "Check it again." | the `qa` agent once more (feature and bug-fix already run it): PASS/FAIL with screenshots |
+| "Where did I stop?" | `state`: picks the ticket up where it stopped, checked against git |
 | "No, that's wrong: ... because ..." | fixes it and records a lesson |
 | "Show my lessons." / "Forget the lesson about X." | `lesson` |
 | "Prepare my machine." | `setup-machine`: what the `qa` agent needs, plus a smoke check |
@@ -46,9 +45,9 @@ your-app/
     ├── LESSONS.md          your lessons for this project
     ├── STATE.md            tickets in progress: where each stopped, next step
     ├── DECISIONS.md        project-wide decisions, one line each
-    ├── state/IOS-480.md    one ticket in detail
-    ├── specs/IOS-480.md    what the ticket must do, row by row
-    └── qa/IOS-480/         QA report, screenshots, fix verdicts
+    ├── state/APP-123.md    one ticket in detail
+    ├── specs/APP-123.md    what the ticket must do, row by row
+    └── qa/APP-123/         QA report, screenshots, fix verdicts
 ```
 The team's `CLAUDE.md`, `.claude/` and CI files are never edited by the kit. The team's rules always win.
 

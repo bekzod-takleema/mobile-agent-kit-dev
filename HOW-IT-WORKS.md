@@ -42,7 +42,7 @@ same mistake   ──▶ the line gets sharper (×2); at ×3 it proposes a test 
 Lessons are personal: each person teaches their own agent, per project (`.agent/LESSONS.md`) or everywhere (`~/.claude/LESSONS.md`). The more you correct and explain, the fewer mistakes it makes.
 
 ## Skills are loaded on demand
-Each skill is a folder with a `SKILL.md`. Only its `name` and `description` sit in the context all the time. When your request matches a description ("start IOS-480" matches `feature`), the model loads the full file and follows it. That is why there are no commands to learn. So:
+Each skill is a folder with a `SKILL.md`. Only its `name` and `description` sit in the context all the time. When your request matches a description ("start APP-123" matches `feature`), the model loads the full file and follows it. That is why there are no commands to learn. So:
 - the **description** decides *when* a skill is used; write it as "Use when ...";
 - the **body** decides *how*; it costs context only while it is in use.
 
