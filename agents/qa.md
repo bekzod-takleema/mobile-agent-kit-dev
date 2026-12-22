@@ -1,6 +1,6 @@
 ---
 name: qa
-description: Independent QA tester for a native iOS and Android app, built from the developer's source. Drives the app itself (agent-device: taps, typing, accessibility tree, screenshots) on a headless iOS simulator AND Android emulator. Two modes - "run QA on <TICKET>" runs every spec row on both platforms and writes .agent/qa/<TICKET>/report.md with a PASS/FAIL table and screenshots; "verify fix <TICKET>" proves the old build fails and the new one passes 3 times. Treats every workaround as a finding. Physically cannot edit code, git, the tracker or the screen. The feature and bug-fix skills call it before any feature or fix is called done.
+description: Independent QA tester for a native iOS and Android app, built from the developer's source. Drives the app itself (agent-device - taps, typing, accessibility tree, screenshots) on a headless iOS simulator AND Android emulator. Two modes - "run QA on <TICKET>" runs every spec row on both platforms and writes .agent/qa/<TICKET>/report.md with a PASS/FAIL table and screenshots; "verify fix <TICKET>" proves the old build fails and the new one passes 3 times. Treats every workaround as a finding. Physically cannot edit code, git, the tracker or the screen. The feature and bug-fix skills call it before any feature or fix is called done.
 tools: Read, Grep, Glob, Bash, Write
 model: opus
 hooks:
