@@ -33,7 +33,7 @@ That is all the model "remembers". If a lesson is not in one of these files, the
 
 ## Lessons: how the agent gets better
 ```
-you correct it ──▶ catch-corrections.sh notices ("no", "I told you", "не так", "غلط")
+you correct it ──▶ catch-corrections.sh notices ("no", "I told you", in English, Russian or Arabic)
                    └─▶ the model fixes the work, then the `lesson` skill writes one line:
                        "- Every list screen gets an empty state. Check: 0 items shows the placeholder. — blank list, 2026-12-22"
 next session   ──▶ load-lessons.sh puts every line in front of the model before your first message

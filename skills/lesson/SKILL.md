@@ -1,6 +1,6 @@
 ---
 name: lesson
-description: Turn a correction into a lesson the agent follows from then on - one line in .agent/LESSONS.md (this project) or ~/.claude/LESSONS.md (this person, every project), loaded automatically at the start of every session. Use when the person corrects you ("no, that's wrong", "I told you", "не так", "غلط"), says "remember this", "always / never do X", "from now on", when a QA FAIL, a review finding or a failed check shows a mistake that could happen again, and when someone asks to see, change or delete their lessons.
+description: Turn a correction into a lesson the agent follows from then on - one line in .agent/LESSONS.md (this project) or ~/.claude/LESSONS.md (this person, every project), loaded automatically at the start of every session. Use when the person corrects you ("no, that's wrong", "I told you"), in any language, says "remember this", "always / never do X", "from now on", when a QA FAIL, a review finding or a failed check shows a mistake that could happen again, and when someone asks to see, change or delete their lessons.
 argument-hint: "<what went wrong, or 'show my lessons'>"
 ---
 
@@ -39,7 +39,7 @@ Search the file first (`grep -in '<keyword>'`). The same mistake again means the
 Two lines that say the same thing: merge them. Keep each file under about 60 lines; when it grows, merge related lines.
 
 ## 5. Tell the person
-One short line in their language, e.g. "Записал урок: пустое состояние на каждом экране со списком." Then carry on with the task.
+One short line in their language, e.g. "Lesson recorded: every list screen gets an empty state." Then carry on with the task.
 
 ## Show, change, delete
 "Show my lessons": print both files. "Forget the lesson about X": delete that line and confirm. "That lesson is wrong": fix it the way the person explains.
